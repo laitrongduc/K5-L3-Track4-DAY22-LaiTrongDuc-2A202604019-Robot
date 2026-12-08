@@ -1,0 +1,64 @@
+# Python: 3.12.16
+# OS: Linux-7.0.0-48-generic-x86_64-with-glibc2.43
+# CPU: AMD Ryzen 5 3550H (8 threads), RAM: 15 GiB
+# Torch: 2.15.0+cpu CUDA: False
+# Transformers: 5.27.0
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+cloudpickle==3.1.3
+contourpy==1.4.0
+cycler==0.12.1
+filelock==4.2.4
+fonttools==4.69.1
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore2==2.18.1
+httpx2==2.18.1
+huggingface_hub==2.6.0
+idna==3.21
+Jinja2==3.1.6
+joblib==1.6.0
+kernels==0.19.1
+kiwisolver==1.5.1
+markdown-it-py==4.3.0
+MarkupSafe==3.0.3
+matplotlib==3.11.2
+mdurl==0.1.2
+mpmath==1.3.0
+narwhals==2.30.0
+networkx==3.7
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+psutil==7.2.2
+pydantic==2.14.4
+pydantic_core==2.50.5
+Pygments==2.21.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+PyYAML==6.0.4
+regex==2026.12.6
+rich==15.0.0
+safetensors==0.8.0
+scikit-learn==1.9.1
+scipy==1.18.1
+setuptools==78.1.0
+shellingham==1.5.4
+sympy==1.14.0
+threadpoolctl==3.8.0
+tokenizers==0.23.3
+tomlkit==0.15.3
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+tqdm==4.70.1
+transformers==5.27.0
+truststore==0.10.5
+typer==0.29.3
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6

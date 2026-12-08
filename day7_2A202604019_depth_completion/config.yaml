@@ -1,0 +1,99 @@
+project:
+  student_id: 2A202604019
+  topic: 01_depth_completion
+  sequence_primary: rgbd_dataset_freiburg1_xyz
+  sequence_bonus: rgbd_dataset_freiburg1_desk
+hypothesis: 'Combining RGB metric depth (Depth-Anything-V2-Metric-Indoor-Small-hf)
+  with sparse range prompts via robust global affine alignment (RANSAC + Huber IRLS),
+  MAD outlier gating, and RGB+depth edge-aware residual propagation achieves lower
+  AbsRel and 3D XYZ error than both RGB-only (A) and sparse interpolation (B), degrades
+  more slowly as density drops from 10% to 0.2%, and resists 10% gross prompt outliers.
+
+  '
+targets:
+  abs_rel_max: 0.1
+  delta1_min: 0.85
+  coverage_min: 0.99
+camera:
+  frame: camera_optical
+  width: 640
+  height: 480
+  fx: 525.0
+  fy: 525.0
+  cx: 319.5
+  cy: 239.5
+  depth_scale: 5000.0
+  valid_min_m: 0.3
+  valid_max_m: 5.0
+frame_transform:
+  source_frame: camera_optical
+  target_frame: robot_ego
+  cam_height_m: 1.25
+  pitch_deg: 0.0
+  T_robot_cam:
+  - - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+  - - -1.0
+    - 0.0
+    - 0.0
+    - 0.0
+  - - 0.0
+    - -1.0
+    - 0.0
+    - 1.25
+  - - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+model:
+  id: depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf
+  input_size: 280
+  device: cpu
+experiment:
+  densities:
+  - 0.002
+  - 0.005
+  - 0.01
+  - 0.05
+  - 0.1
+  seeds:
+  - 0
+  - 1
+  - 2
+  stress_tests:
+    outlier_10pct:
+      rate: 0.1
+      low_mult: 0.4
+      high_mult: 2.2
+      clip_min_m: 0.35
+      clip_max_m: 4.95
+    noise_5cm:
+      sigma_m: 0.05
+      clip_min_m: 0.3
+      clip_max_m: 5.0
+  dev_tuning_grid:
+    lambda_reg:
+    - 0.5
+    - 2.0
+    - 8.0
+    sigma_rgb:
+    - 0.08
+    - 0.15
+    sigma_z:
+    - 0.08
+    - 0.15
+    k_mad:
+    - 2.5
+    - 3.0
+    downsample: 4
+  locked_params:
+    lambda_reg: 0.5
+    sigma_rgb: 0.08
+    sigma_z: 0.08
+    k_mad: 3.0
+    downsample: 4
+checksums:
+  rgbd_dataset_freiburg1_xyz_tgz_sha256: a0236d97b8c30cd93b653656d2b6c293ff7c982a4130ef2a1a8beecdb124ef98
+  rgbd_dataset_freiburg1_desk_tgz_sha256: e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c
